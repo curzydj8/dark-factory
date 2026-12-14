@@ -25,12 +25,18 @@ python3 check_mandate.py mandates/planner.md mandates/builder.md mandates/checke
 
 ## Runtime and models
 
-Seats run as coding agents connected to BAND (Band Desktop on Linux, or
-the BAND SDK where a headless runtime fits better). Seats may share one
-runtime and model; what separates them is the mandate, not the model.
-Model choice favours open-weight models reached by API or run locally,
-so a run does not depend on one vendor's quota. Credentials come from
-environment variables only and never enter this repository.
+Seats run as coding agents connected to BAND. In the rehearsal below
+they ran headless on a Linux server: the BAND daemon (`band` 0.6.3,
+installed as a systemd user service) hosts three OpenCode seats, each
+in its own workspace whose `AGENTS.md` is that seat's mandate. Seats
+share one runtime and model; what separates them is the mandate, not
+the model. The model is an open-weight model reached by API
+(MiniMax-M3.1-Flash via NVIDIA NIM in the rehearsal), so a run does
+not depend on one vendor's quota — two earlier model choices failed
+in this environment (one API unreachable from the server, one model
+queue saturated) and were swapped without touching the mandates.
+Credentials come from environment variables only and never enter this
+repository.
 
 ## Handoff protocol
 
@@ -59,9 +65,20 @@ the seat by role as it appears in the room, not by a hard-coded handle.
 
 ## Measured costs
 
-To be filled from the room record of each run: elapsed time, model
-usage per seat, and where rework happened. No figures are claimed here
-before a run produces them.
+Rehearsal run, 2026-12-14 (generic example job, not the real task):
+one job message posted 19:54 CST; planner split it into a shared task
+with four acceptance criteria (AC-1..AC-4) and handed it to the
+builder at 19:55; builder implemented and reported evidence at 20:04;
+checker independently reran both commands and marked AC-1..AC-4 all
+verified at 20:07. Elapsed job-to-verified: about 13 minutes,
+including several provider header timeouts (300 s) that the seats
+retried through on their own. One rework loop happened and was the
+factory working as designed: the planner refused to close because the
+task record lacked an evidence comment, the builder added the exact
+commands and byte-exact output, and the checker confirmed the
+evidence IDs. Per-seat token usage was not metered in this run; no
+figure is claimed for it. The full room transcript of the rehearsal
+is in `transcripts/rehearsal-2026-12-14.md`.
 
 ## Reuse
 
